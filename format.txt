@@ -1,0 +1,28 @@
+evicrypt/
+│── frontend/
+│   ├── index.html          # Landing Page
+│   ├── login.html          # Login Page
+│   ├── signup.html         # Signup Page
+│   ├── dashboard.html      # User Dashboard
+│   ├── upload.html         # File Upload Page
+│   ├── case.html           # Case Management
+│   ├── shared.html         # Shared Evidence
+│   ├── css/
+│   │   └── style.css       # Global Styles
+│   └── js/
+│       ├── auth.js         # Authentication Logic
+│       ├── dashboard.js    # Dashboard Logic
+│       ├── upload.js       # File Upload Logic
+│       └── case.js         # Case Management Logic
+│
+│── backend/
+│   ├── server.cpp          # C++ Backend (Crow Framework)
+│   ├── db_manager.cpp      # MySQL Database Manager
+│   ├── auth_manager.cpp    # Authentication & 2FA Logic
+│   ├── file_manager.cpp    # File Encryption & Hashing
+│   └── CMakeLists.txt      # C++ Build Configuration
+│
+│── database/
+│   └── evicrypt.sql        # MySQL Schema
+│
+└── README.md               # Project Documentation
