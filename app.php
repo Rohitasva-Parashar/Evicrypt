@@ -38,12 +38,18 @@ function table_has_column(mysqli $conn, $table, $column)
         return $cache[$key];
     }
 
-    $safeTable = preg_replace('/[^A-Za-z0-9_]/', '', $table);
-    $stmt = $conn->prepare("SHOW COLUMNS FROM `$safeTable` LIKE ?");
-    $stmt->bind_param('s', $column);
+    $stmt = $conn->prepare(
+        'SELECT COUNT(*) AS total
+         FROM information_schema.COLUMNS
+         WHERE TABLE_SCHEMA = DATABASE()
+           AND TABLE_NAME = ?
+           AND COLUMN_NAME = ?'
+    );
+    $stmt->bind_param('ss', $table, $column);
     $stmt->execute();
     $result = $stmt->get_result();
-    $cache[$key] = $result->num_rows > 0;
+    $row = $result->fetch_assoc();
+    $cache[$key] = (int) ($row['total'] ?? 0) > 0;
     return $cache[$key];
 }
 
