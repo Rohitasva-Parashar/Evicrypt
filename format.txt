@@ -1,28 +1,24 @@
 evicrypt/
-│── frontend/
-│   ├── index.html          # Landing Page
-│   ├── login.html          # Login Page
-│   ├── signup.html         # Signup Page
-│   ├── dashboard.html      # User Dashboard
-│   ├── upload.html         # File Upload Page
-│   ├── case.html           # Case Management
-│   ├── shared.html         # Shared Evidence
-│   ├── css/
-│   │   └── style.css       # Global Styles
-│   └── js/
-│       ├── auth.js         # Authentication Logic
-│       ├── dashboard.js    # Dashboard Logic
-│       ├── upload.js       # File Upload Logic
-│       └── case.js         # Case Management Logic
-│
-│── backend/
-│   ├── server.cpp          # C++ Backend (Crow Framework)
-│   ├── db_manager.cpp      # MySQL Database Manager
-│   ├── auth_manager.cpp    # Authentication & 2FA Logic
-│   ├── file_manager.cpp    # File Encryption & Hashing
-│   └── CMakeLists.txt      # C++ Build Configuration
-│
-│── database/
-│   └── evicrypt.sql        # MySQL Schema
-│
-└── README.md               # Project Documentation
+|-- index.html                  Public entry page
+|-- login.php                   Investigator login with OTP verification
+|-- signup.php                  Investigator registration
+|-- send_otp.php                OTP generation and email delivery
+|-- dashboard.php               Live custody dashboard
+|-- upload.php                  Evidence intake, SHA-512 hash, storage, backup
+|-- download.php                Evidence repository and integrity status
+|-- download_handler.php        Verified download, tamper detection, restoration
+|-- audit.php                   Plain-text chain-of-custody log viewer
+|-- logout.php                  Session sign out
+|-- app.php                     Session, audit, layout, and evidence helpers
+|-- config.php                  Environment, database, storage, and SMTP config
+|-- css/
+|   |-- style.css               Shared application UI
+|-- database/
+|   |-- evicrypt.sql            Optional schema for users and evidence
+|-- logs/
+|   |-- chain_of_custody.log    Runtime text audit log, ignored by Git
+|-- vendor/                     Composer dependencies, ignored by Git
+|-- frontend/                   Redirects to the canonical root PHP pages
+|-- .env.example                Local configuration template
+|-- composer.json               PHPMailer dependency
+|-- README.md                   Setup and route guide
