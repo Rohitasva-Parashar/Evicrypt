@@ -1,5 +1,7 @@
 # EviCrypt
 
+Tamper-free digital forensics chain of custody project.
+
 EviCrypt is a PHP-based evidence upload and download prototype with OTP email verification and SHA-512 file integrity checks.
 
 ## Setup
