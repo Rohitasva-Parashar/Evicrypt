@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | EviCrypt</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #007BFF;
+            --secondary: #17A2B8;
+            --dark: #121212;
+            --light: #F8F9FA;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        aside {
+            width: 250px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem 0;
+            position: fixed;
+            height: 100vh;
+            backdrop-filter: blur(10px);
+        }
+
+        aside h3 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        aside ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        aside li {
+            padding: 0.8rem 1.5rem;
+            margin: 0.3rem 0;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        aside li:hover, aside li.active {
+            background: rgba(0, 123, 255, 0.2);
+            color: var(--primary);
+        }
+
+        aside li i {
+            margin-right: 1rem;
+        }
+
+        main {
+            margin-left: 250px;
+            padding: 2rem;
+            width: calc(100% - 250px);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(0, 123, 255, 0.2);
+        }
+
+        .stat-card h3 {
+            color: #aaa;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .recent-cases {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 123, 255, 0.2);
+        }
+
+        .recent-cases h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            color: var(--primary);
+        }
+
+        .status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status.open {
+            background: rgba(0, 123, 255, 0.2);
+            color: #007BFF;
+        }
+
+        .status.closed {
+            background: rgba(28, 200, 138, 0.2);
+            color: #17A2B8;
+        }
+
+        .status.locked {
+            background: rgba(220, 53, 69, 0.2);
+            color: #DC3545;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .quick-actions .btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard-container">
+    <aside>
+        <h3>Evi<span>Crypt</span></h3>
+        <ul>
+            <li class="active"><i class="fas fa-home"></i> Dashboard</li>
+            <li><i class="fas fa-upload"></i> Upload Evidence</li>
+            <li><i class="fas fa-folder"></i> Manage Cases</li>
+            <li><i class="fas fa-share-alt"></i> Shared Evidence</li>
+            <li><i class="fas fa-cog"></i> Settings</li>
+        </ul>
+    </aside>
+    <button onclick="downloadEvidence(1, 'OfficerPatel')">Download Evidence #1</button>
+
+    <!-- Link to extended download.js -->
+    <script src="js/download.js"></script>
+    <main>
+        <h2>Welcome, Officer Patel</h2>
+        <div class="quick-actions">
+            <button class="btn"><i class="fas fa-upload"></i> Upload</button>
+            <button class="btn"><i class="fas fa-plus"></i> New Case</button>
+            <button class="btn"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Cases</h3>
+                <p>12</p>
+            </div>
+            <div class="stat-card">
+                <h3>Evidence Uploaded</h3>
+                <p>45</p>
+            </div>
+            <div class="stat-card">
+                <h3>Shared Evidence</h3>
+                <p>8</p>
+            </div>
+        </div>
+        <div class="recent-cases">
+            <h3>Recent Cases</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>Case ID</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Evidence Count</th>
+                    <th>Last Activity</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>#CS2026001</td>
+                    <td>Cyber Fraud Investigation</td>
+                    <td><span class="status open">Open</span></td>
+                    <td>15</td>
+                    <td>2 hours ago</td>
+                </tr>
+                <tr>
+                    <td>#CS2026002</td>
+                    <td>Data Theft Case</td>
+                    <td><span class="status closed">Closed</span></td>
+                    <td>8</td>
+                    <td>1 day ago</td>
+                </tr>
+                <tr>
+                    <td>#CS2026003</td>
+                    <td>Hacking Incident</td>
+                    <td><span class="status locked">Locked</span></td>
+                    <td>22</td>
+                    <td>3 days ago</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+</body>
+</html>

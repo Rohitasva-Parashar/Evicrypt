@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | EviCrypt</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="form-container">
+  <h2>Login</h2>
+  <form id="loginForm" action="login.php" method="POST">
+    <input type="email" name="email" placeholder="Government Email" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <input type="text" name="otp" placeholder="Enter OTP" required>
+    <button type="submit" class="btn">Login</button>
+  </form>
+  <button type="button" class="btn" onclick="sendOtp()">Send OTP</button>
+</div>
+
+<script>
+function sendOtp() {
+  const email = document.querySelector('input[name=email]').value;
+  fetch("send_otp.php", {
+    method: "POST",
+    headers: {"Content-Type": "application/x-www-form-urlencoded"},
+    body: "email=" + encodeURIComponent(email)
+  }).then(res => res.text()).then(alert);
+}
+</script>
+</body>
+</html>
